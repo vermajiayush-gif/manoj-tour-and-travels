@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manoj Tour &amp; Travels Varanasi – Taxi &amp; Travel Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1d4ed8;--gd:#0f2a6b;--gold:#e0a526;--gdk:#8f6200;--bg:#fff;--soft:#f1f5fd;--tint:#d9e5fb;--tx:#0f1b33;--mu:#5a6a88;--bd:#dce4f2;--wa:#25d366;--r:18px;--sb:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--soft:#121d36;--tint:#1b2c52;--tx:#eaf0fb;--mu:#9aabcb;--bd:#233355;--g:#3b6df0;--gdk:#e2b650}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(84px + var(--sb));line-height:1.5}
+h1,h2,h3,.logo b{font-family:Poppins,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:27px;color:var(--gd);line-height:1;display:block}
+.logo small{display:block;font-size:8px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo b{color:#eaf3ed}}
+.hb{display:flex;gap:10px}
+.ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--bd);background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--tx)}
+.ib.m{background:var(--tint);border-color:var(--tint)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 18px 30px;overflow:auto;display:none}
+nav.open{display:block}
+nav .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+nav a,nav summary{display:block;padding:13px 4px;font-size:17px;font-weight:600;cursor:pointer}
+nav a.on{color:var(--gdk)}
+nav .sub{border-left:3px solid var(--gold);margin:0 0 8px 4px;padding-left:18px}
+nav .sub a{font-size:15px;font-weight:400;color:var(--mu);padding:8px 0}
+nav summary{list-style:none}
+.hero{position:relative;padding:34px 18px 40px;background:radial-gradient(circle at 80% 0,var(--tint),transparent 60%),var(--bg);overflow:hidden}
+.hero svg.map{position:absolute;right:-60px;top:10px;width:320px;opacity:.12;pointer-events:none}
+h1{font-size:clamp(30px,8.4vw,44px);line-height:1.08;letter-spacing:-.02em;position:relative}
+h1 span{color:var(--gold)}
+.hero p.lead{margin:12px 0 22px;color:var(--mu);position:relative}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:14px;box-shadow:0 14px 40px rgba(29,78,216,.14);position:relative;max-width:560px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--tint);border-radius:16px;padding:6px;gap:4px}
+.tabs button,.pill{font:600 14px 'Nunito Sans',sans-serif;border:0;background:none;color:var(--tx);padding:11px 4px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+.pills{display:flex;gap:8px;margin:12px 0}
+.pill{border:1px solid var(--bd);background:var(--soft);padding:11px 16px}
+.pill.on{background:var(--g);color:#fff;border-color:var(--g)}
+.fld{display:block;border:1px solid var(--bd);background:var(--soft);border-radius:14px;padding:10px 16px;margin-bottom:10px}
+.fld span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.fld input,.fld select{width:100%;border:0;background:none;font:16px 'Nunito Sans',sans-serif;color:var(--tx);padding:4px 0;outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--bd);padding-top:14px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px 8px;font:700 14px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer;background:var(--g);color:#fff;text-transform:uppercase}
+.btn.wa{background:var(--wa);color:#073b1a}
+.btn.out{background:var(--bg);color:var(--tx);border:1px solid var(--bd);text-transform:none;font-size:15px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding:46px 18px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gdk)}
+h2{font-size:clamp(28px,7.6vw,38px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--gold)}
+.sec-p{color:var(--mu);max-width:560px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.feat{background:var(--soft);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.feat .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:16px}
+.feat .ic svg,.svc .tag svg{width:22px;height:22px;stroke:var(--gd);fill:none;stroke-width:2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .feat .ic svg,:root:not([data-theme="light"]) .svc .tag svg{stroke:#eaf3ed}}
+.feat small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gdk)}
+.feat h3{font-size:17px;margin:4px 0 6px}
+.feat p{font-size:14px;color:var(--mu)}
+.svcs{display:grid;gap:18px;margin-top:24px}
+.svc{border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:var(--bg);box-shadow:0 6px 22px rgba(29,78,216,.08)}
+.svc .img{height:170px;position:relative;display:grid;place-items:center;color:#fff;font:700 15px Poppins;background:linear-gradient(135deg,var(--g),var(--gd))}
+.svc .img svg.car{width:200px;opacity:.95}
+.svc .tag{position:absolute;left:14px;bottom:-22px;width:50px;height:50px;border-radius:15px;background:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.svc .b{padding:34px 18px 18px}
+.svc h3{font-size:21px}
+.svc p{color:var(--mu);margin:4px 0 14px;font-size:15px}
+.svc .btns{border:0;padding:0;margin:0}
+.fleet{background:var(--soft)}
+.fl{display:grid;gap:12px;margin-top:22px}
+.fl div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px}
+.fl b{font:600 17px Poppins}
+.fl span{color:var(--mu);font-size:14px}
+.routes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.routes a{border:1px solid var(--bd);background:var(--soft);padding:10px 16px;border-radius:99px;font-weight:600;font-size:15px}
+details.q{border-bottom:1px solid var(--bd);padding:14px 0}
+details.q summary{font:600 16px Poppins;cursor:pointer}
+details.q p{color:var(--mu);margin-top:8px;font-size:15px}
+footer{background:var(--gd);color:#dbe5fa;padding:40px 18px 30px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px calc(12px + var(--sb))}
+.sticky .btn{padding:16px 8px}
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" class="logo" aria-label="Manoj Tour &amp; Travels Varanasi">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1d4ed8"/><circle cx="28" cy="28" r="24.5" fill="none" stroke="#c9a24a" stroke-width="1.5"/><circle cx="28" cy="20" r="7" fill="#f2a81d"/><path d="M28 9l3 5h-6zM17 38V28c0-4 4-6 5-10 1 3 3 4 4 7 1-5 2-9 2-9s1 4 2 9c1-3 3-4 4-7 1 4 5 6 5 10v10z" fill="#fff"/><path d="M4 40q6-4 12 0t12 0 12 0 12 0v12H4z" fill="#c9a24a"/><path d="M8 46q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="#1d4ed8" stroke-width="1.5"/></svg>
+    <div><b>Manoj</b><small>— TOUR &amp; TRAVELS — VARANASI</small><small style="color:var(--mu)">TAXI SERVICE | SINCE 1990</small></div>
+  </a>
+  <div class="hb">
+    <a class="ib" href="tel:+919044219765" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <button class="ib m" id="open" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<nav id="nav">
+  <div class="top"><b class="logo"><b style="font-size:24px;color:var(--gd)">Menu</b></b><button class="ib m" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <a class="on" href="#home">Home</a>
+  <details open><summary>All Services (11)</summary><div class="sub">
+    <a href="#services">Airport Transfers</a><a href="#services">Local Taxi Service</a><a href="#services">Outstation Taxi</a><a href="#services">Corporate Travel</a><a href="#services">Group Transportation</a><a href="#services">Wedding &amp; Event Transport</a><a href="#services">Tour Packages</a><a href="#services">Hotel Booking</a><a href="#services">Railway Station Pickup &amp; Drop</a><a href="#services">Family Tours</a><a href="#services">Ganga Aarti &amp; Ghat Tours</a></div></details>
+  <a href="#services">B2B Travel Partners</a><a href="#routes">Kashi–Ayodhya–Prayagraj Trips</a><a href="#routes">Routes</a><a href="#fleet">Our Fleet</a><a href="#services">Tour Packages</a><a href="#services">Sarnath &amp; Ghat Tours</a><a href="#home">Gallery</a><a href="#home">Blog</a><a href="#about">About Us</a><a href="#faq">FAQs &amp; Policies</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="home">
+<div class="hero">
+  <svg class="map" viewBox="0 0 200 200"><path d="M100 10l30 20 10 40-20 30 25 40-30 40-40-20-20-50 20-30-10-40z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <h1><span>Trusted Taxi &amp; Travel Services</span> in Varanasi, Kashi &amp; Across India</h1>
+  <p class="lead">Airport, railway, local and outstation cabs with experienced drivers.</p>
+  <div class="card">
+    <div class="tabs" id="tabs"><button class="on" data-t="airport">Airport</button><button data-t="local">Local</button><button data-t="outstation">Outstation</button><button data-t="group">Group</button></div>
+    <div class="pills" id="pills"><button class="pill on">Pickup from airport</button><button class="pill">Drop to airport</button></div>
+    <label class="fld"><span id="l1">Airport</span><input id="f1" placeholder="e.g. Varanasi LBS Airport (VNS)"></label>
+    <label class="fld"><span id="l2">Drop address</span><input id="f2" placeholder="e.g. Dashashwamedh Ghat, Varanasi"></label>
+    <div class="two">
+      <label class="fld"><span>Date &amp; time</span><input id="dt" type="datetime-local"></label>
+      <label class="fld"><span>Vehicle</span><select id="veh"><option>Sedan (4 seats)</option><option>SUV – Ertiga (6 seats)</option><option>Innova Crysta (7 seats)</option><option>Tempo Traveller (12 seats)</option></select></label>
+    </div>
+    <div class="btns"><button class="btn" id="quote">Get a quote →</button><button class="btn wa" id="wab">WhatsApp booking</button></div>
+  </div>
+</div>
+
+<section>
+  <div class="grid">
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><small>INTERCITY</small><h3>Intercity &amp; Interstate Trips</h3><p>One-way and round-trip cabs between cities, with permits and state taxes listed in your quote.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><small>WITH DRIVER</small><h3>Cab with Driver</h3><p>Every booking is a private, chauffeur-driven cab: sedan, SUV, Innova Crysta or Tempo Traveller.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 14v-3M12 14V8M16 14v-2M8 21h8"/></svg></div><small>PRICING</small><h3>Itemised Quotes</h3><p>Quotes list fare, tolls, state tax and driver allowance before you confirm.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><small>BOOKING</small><h3>Book by Call or WhatsApp</h3><p>Send an enquiry online, call us, or message on WhatsApp with your trip details.</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="eyebrow">SERVICES</div>
+  <h2>One chauffeur, <em>every occasion</em></h2>
+  <p class="sec-p">Families, corporate teams, weddings and pilgrimages, from Varanasi and Kashi to every corner of India.</p>
+  <div class="svcs" id="svcs"></div>
+</section>
+
+<section class="fleet" id="fleet">
+  <div class="eyebrow">OUR FLEET</div>
+  <h2>Clean cars, <em>verified drivers</em></h2>
+  <div class="fl">
+    <div><b>Sedan</b><span>4 seats · Dzire, Etios</span></div>
+    <div><b>SUV</b><span>6 seats · Ertiga</span></div>
+    <div><b>Innova Crysta</b><span>7 seats · Premium</span></div>
+    <div><b>Tempo Traveller</b><span>12–17 seats · Groups</span></div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="eyebrow">POPULAR ROUTES</div>
+  <h2>From Varanasi <em>to everywhere</em></h2>
+  <div class="routes"><a href="#home">Varanasi → Ayodhya</a><a href="#home">Varanasi → Prayagraj</a><a href="#home">Varanasi → Bodh Gaya</a><a href="#home">Varanasi → Lucknow</a><a href="#home">Varanasi → Sarnath</a><a href="#home">Varanasi → Vindhyachal</a><a href="#home">Varanasi → Gorakhpur</a><a href="#home">Varanasi → Patna</a></div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">ABOUT US</div>
+  <h2>Serving travellers <em>since 1990</em></h2>
+  <p class="sec-p">Manoj Tour &amp; Travels is a family-run taxi service in Varanasi. We handle airport and railway transfers, ghat and temple tours, weddings and outstation trips with the same driver standards for over three decades.</p>
+</section>
+
+<section id="faq" class="fleet">
+  <div class="eyebrow">FAQS &amp; POLICIES</div>
+  <h2>Quick answers</h2>
+  <details class="q"><summary>Are tolls and taxes included?</summary><p>Your quote lists fare, tolls, state tax and driver allowance separately, so you know the total before you confirm.</p></details>
+  <details class="q"><summary>Can I book a one-way cab?</summary><p>Yes. We offer one-way and round-trip cabs between cities.</p></details>
+  <details class="q"><summary>How do I book?</summary><p>Fill the form above, call us, or send your trip details on WhatsApp.</p></details>
+  <details class="q"><summary>What is the cancellation policy?</summary><p>Free cancellation up to 24 hours before pickup. Later cancellations may carry a small fee.</p></details>
+</section>
+</main>
+
+<footer id="contact">
+  <h3>Manoj Tour &amp; Travels, Varanasi</h3>
+  <p>Taxi service since 1990</p>
+  <a href="tel:+919044219765">+91 90442 19765</a>
+  <a href="mailto:manojtourandtraveslsvaranasi@gmail.com">manojtourandtraveslsvaranasi@gmail.com</a>
+  <p>Varanasi, Uttar Pradesh, India</p>
+  <p style="opacity:.6;font-size:13px;margin-top:20px">© 2026 Manoj Tour &amp; Travels. All rights reserved.</p>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="tel:+919044219765"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+  <a class="btn wa" id="wa2" href="#"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 1 1 8 19.4z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+var PHONE="919044219765",$=function(i){return document.getElementById(i)};
+var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
+$("wa2").href=wa("Hello Manoj Tour & Travels, I want to book a cab in Varanasi.");
+$("open").onclick=function(){$("nav").classList.add("open")};
+$("close").onclick=function(){$("nav").classList.remove("open")};
+document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){$("nav").classList.remove("open")}});
+var T={airport:{p:["Pickup from airport","Drop to airport"],l:["Airport","Drop address"],h:["e.g. Varanasi LBS Airport (VNS)","e.g. Dashashwamedh Ghat, Varanasi"]},
+local:{p:["4 hrs / 40 km","8 hrs / 80 km"],l:["Pickup address","City"],h:["e.g. Assi Ghat","Varanasi"]},
+outstation:{p:["One way","Round trip"],l:["From","To"],h:["e.g. Varanasi","e.g. Ayodhya"]},
+group:{p:["Tempo Traveller","Mini bus"],l:["Pickup address","Destination"],h:["e.g. Varanasi Junction","e.g. Prayagraj Sangam"]}};
+var cur="airport",mode=0;
+function render(){var c=T[cur];$("pills").innerHTML=c.p.map(function(x,i){return '<button class="pill'+(i==mode?' on':'')+'" data-i="'+i+'">'+x+'</button>'}).join("");
+$("l1").textContent=c.l[0];$("l2").textContent=c.l[1];$("f1").placeholder=c.h[0];$("f2").placeholder=c.h[1]}
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.t;mode=0;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});render()};
+$("pills").onclick=function(e){var b=e.target.closest("button");if(!b)return;mode=+b.dataset.i;render()};
+function msg(){var c=T[cur];return "Hello Manoj Tour & Travels, Varanasi.\nService: "+cur+" ("+c.p[mode]+")\n"+c.l[0]+": "+($("f1").value||"-")+"\n"+c.l[1]+": "+($("f2").value||"-")+"\nDate & time: "+($("dt").value||"-")+"\nVehicle: "+$("veh").value+"\nPlease share a quote."}
+$("quote").onclick=function(){window.open(wa(msg()),"_blank")};
+$("wab").onclick=function(){window.open(wa(msg()),"_blank")};
+var S=[["Airport Transfers","Pickup and drop at Varanasi LBS Airport, on time, every flight"],["Local Taxi Service","Ghats, temples and city sightseeing by the hour"],["Outstation Taxi","One-way and round-trip intercity cabs across India"],["Corporate Travel","Employee transport, executive cabs and event logistics for businesses"],["Group Transportation","Tempo Traveller and mini bus for family and pilgrim groups"],["Wedding &amp; Event Transport","Decorated cars and guest transfers for weddings"],["Tour Packages","Kashi, Ayodhya, Prayagraj and Bodh Gaya circuits"],["Hotel Booking","Stays near the ghats and Kashi Vishwanath"],["Railway Station Pickup &amp; Drop","Varanasi Junction and Kashi station transfers"],["Family Tours","Comfortable multi-day trips with a private chauffeur"],["Ganga Aarti &amp; Ghat Tours","Evening aarti, boat ride and old-city tour"]];
+var car='<svg class="car" viewBox="0 0 200 80"><path d="M14 56c0-10 6-14 16-16l22-20c4-4 10-6 18-6h40c8 0 14 3 20 9l16 14c12 1 18 6 18 19v4H14z" fill="#fff"/><path d="M62 24h36v16H52zM104 24h22l14 16h-36z" fill="#1d4ed8" opacity=".35"/><circle cx="52" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/><circle cx="148" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/></svg>';
+$("svcs").innerHTML=S.map(function(s){return '<article class="svc"><div class="img">'+car+'<div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="btns"><a class="btn" href="#home">Explore →</a><a class="btn out" target="_blank" href="'+wa("Hello, I want to enquire about "+s[0].replace(/&amp;/g,"&")+" in Varanasi.")+'">Enquire</a></div></div></article>'}).join("");
+render();
+</script>
+</body>
+</html>
