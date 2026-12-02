@@ -35,7 +35,7 @@ button.s{background:#e8eefb;color:#0f1b33;width:auto;padding:8px 12px;font-size:
   <h2>Nayi photo upload karein</h2>
   <div class="box">
     <select id="cat">
-      <option value="service">Service card photo</option>
+      <option value="service">Service card photo (ek se zyada add kar sakte hain)</option>
       <option value="fleet">Fleet (gaadi) photo</option>
       <option value="gallery">Gallery photo</option>
     </select>
@@ -86,7 +86,7 @@ $("up").onclick=async function(){
     var b=await shrink(f),p=c+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
     var u=await sb.storage.from("site-images").upload(p,b,{contentType:"image/jpeg"});if(u.error)throw u.error;
     var url=sb.storage.from("site-images").getPublicUrl(p).data.publicUrl;
-    if(c!="gallery"){
+    if(c=="fleet"){
       var old=await sb.from("site_images").select("id,path").eq("category",c).eq("title",t);
       if(old.data&&old.data.length){
         await sb.storage.from("site-images").remove(old.data.map(function(x){return x.path}));
