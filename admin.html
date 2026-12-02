@@ -55,15 +55,24 @@ button.s{background:#e8eefb;color:#0f1b33;width:auto;padding:8px 12px;font-size:
 <script src="config.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
-var sb=supabase.createClient(SB_URL,SB_KEY);
+var CFG_OK=!!(window.SB_URL&&window.SB_KEY&&SB_URL.indexOf("YOUR")<0&&SB_KEY.indexOf("YOUR")<0);
+var sb=CFG_OK?supabase.createClient(SB_URL,SB_KEY):null;
 var TITLES={
 service:["Airport Transfers","Local Taxi Service","Outstation Taxi","Corporate Travel","Group Transportation","Wedding & Event Transport","Tour Packages","Hotel Booking","Railway Station Pickup & Drop","Family Tours","Ganga Aarti & Ghat Tours"],
 fleet:["Sedan","SUV","Innova Crysta","Tempo Traveller"],
 gallery:[]};
 function msg(t){$("msg").textContent=t}
 function show(s){$("login").hidden=!!s;$("app").hidden=!s;if(s){fill();load()}}
-sb.auth.getSession().then(function(r){show(r.data.session)});
-$("lg").onclick=function(){$("err").textContent="";sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){if(r.error)$("err").textContent=r.error.message;else show(r.data.session)})};
+if(sb)sb.auth.getSession().then(function(r){show(r.data.session)});
+else $("err").textContent="config.js mein Supabase URL aur anon key abhi nahi daali gayi hai.";
+$("lg").onclick=function(){
+  if(!sb){$("err").textContent="config.js mein Supabase URL aur anon key daalein.";return}
+  $("err").textContent="Login ho raha hai...";
+  sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){
+    if(r.error){$("err").textContent=/fetch/i.test(r.error.message)?"Supabase se connect nahi ho paaya. config.js ka URL/key check karein, ya Supabase project paused to nahi.":r.error.message}
+    else{$("err").textContent="";show(r.data.session)}
+  }).catch(function(e){$("err").textContent="Error: "+e.message});
+};
 $("out").onclick=function(){sb.auth.signOut().then(function(){show(null)})};
 function fill(){var c=$("cat").value,dl=$("dl");dl.innerHTML="";TITLES[c].forEach(function(t){var o=document.createElement("option");o.value=t;dl.appendChild(o)});$("ttl").value="";$("ttl").placeholder=c=="gallery"?"Caption (optional)":"Name select karein"}
 $("cat").onchange=fill;
