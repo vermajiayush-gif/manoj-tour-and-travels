@@ -92,6 +92,11 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 .sticky .btn{padding:16px 8px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.gal p{grid-column:1/-1}.gal a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .fl div b{flex:1}.fl div .fi{width:84px;height:56px;object-fit:cover;border-radius:12px;margin-right:14px}
+.svc .img{height:200px}.svc .tag{z-index:2}
+.strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--tint)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}
+.cnt{position:absolute;right:12px;top:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font:600 12px 'Nunito Sans',sans-serif;padding:4px 10px;border-radius:99px}
 </style>
 </head>
 <body>
@@ -256,9 +261,21 @@ function loadImages(){
   .then(function(d){
     var by={};
     d.forEach(function(x){var k=key(x.category,x.title);if(!by[k])by[k]=x});
+    var FB={"Group Transportation":["Tempo Traveller"],"Wedding & Event Transport":["Innova Crysta","SUV","Sedan"],"Corporate Travel":["Innova Crysta","Sedan","SUV"],"Tour Packages":["Innova Crysta","SUV"],"Family Tours":["Innova Crysta","SUV"]};
+    var DEF=["Sedan","SUV","Innova Crysta"];
     document.querySelectorAll(".svc .img").forEach(function(el){
-      var x=by[key("service",el.dataset.name)];
-      if(x){el.style.background="center/cover no-repeat url('"+encodeURI(x.url)+"')";var c=el.querySelector("svg.car");if(c)c.style.display="none"}
+      var n=el.dataset.name;
+      var list=d.filter(function(x){return x.category=="service"&&key("service",x.title)==key("service",n)}).map(function(x){return x.url});
+      if(!list.length)list=(FB[n]||DEF).map(function(f){var x=by[key("fleet",f)];return x&&x.url}).filter(Boolean);
+      if(!list.length)return;
+      var st=document.createElement("div");st.className="strip";
+      list.forEach(function(u){var i=new Image();i.src=u;i.alt=n;i.loading="lazy";st.appendChild(i)});
+      el.insertBefore(st,el.firstChild);
+      var c=el.querySelector("svg.car");if(c)c.style.display="none";
+      if(list.length>1){
+        var b=document.createElement("span");b.className="cnt";b.textContent="1/"+list.length;el.appendChild(b);
+        st.onscroll=function(){b.textContent=(Math.round(st.scrollLeft/st.clientWidth)+1)+"/"+list.length};
+      }
     });
     document.querySelectorAll(".fl div").forEach(function(el){
       var x=by[key("fleet",el.dataset.name)];
