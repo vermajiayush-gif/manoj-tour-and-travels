@@ -211,7 +211,6 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
   <a class="btn wa" id="wa2" href="#"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 1 1 8 19.4z"/></svg>WhatsApp</a>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
 var PHONE="919795354286",$=function(i){return document.getElementById(i)};
@@ -235,28 +234,40 @@ $("wab").onclick=function(){save("whatsapp");window.open(wa(msg()),"_blank")};
 var S=[["Airport Transfers","Pickup and drop at Varanasi LBS Airport, on time, every flight"],["Local Taxi Service","Ghats, temples and city sightseeing by the hour"],["Outstation Taxi","One-way and round-trip intercity cabs across India"],["Corporate Travel","Employee transport, executive cabs and event logistics for businesses"],["Group Transportation","Tempo Traveller and mini bus for family and pilgrim groups"],["Wedding &amp; Event Transport","Decorated cars and guest transfers for weddings"],["Tour Packages","Kashi, Ayodhya, Prayagraj and Bodh Gaya circuits"],["Hotel Booking","Stays near the ghats and Kashi Vishwanath"],["Railway Station Pickup &amp; Drop","Varanasi Junction and Kashi station transfers"],["Family Tours","Comfortable multi-day trips with a private chauffeur"],["Ganga Aarti &amp; Ghat Tours","Evening aarti, boat ride and old-city tour"]];
 var car='<svg class="car" viewBox="0 0 200 80"><path d="M14 56c0-10 6-14 16-16l22-20c4-4 10-6 18-6h40c8 0 14 3 20 9l16 14c12 1 18 6 18 19v4H14z" fill="#fff"/><path d="M62 24h36v16H52zM104 24h22l14 16h-36z" fill="#1d4ed8" opacity=".35"/><circle cx="52" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/><circle cx="148" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/></svg>';
 $("svcs").innerHTML=S.map(function(s){return '<article class="svc"><div class="img" data-name="'+s[0].replace(/&amp;/g,"&")+'">'+car+'<div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="btns"><a class="btn" href="#home">Explore →</a><a class="btn out" target="_blank" href="'+wa("Hello, I want to enquire about "+s[0].replace(/&amp;/g,"&")+" in Varanasi.")+'">Enquire</a></div></div></article>'}).join("");
-var sb=null;
-try{if(window.supabase&&window.SB_URL&&SB_URL.indexOf("YOUR")<0)sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+var CFG=!!(window.SB_URL&&window.SB_KEY&&SB_URL.indexOf("YOUR")<0);
+function api(path,opt){
+  opt=opt||{};
+  opt.headers=Object.assign({apikey:SB_KEY},opt.headers||{});
+  return fetch(SB_URL+"/rest/v1/"+path,opt);
+}
+function key(c,t){return c+"|"+String(t||"").trim().toLowerCase()}
 function save(kind){
-  if(!sb)return;
-  try{sb.from("bookings").insert({service:cur,mode:T[cur].p[mode],from_loc:$("f1").value.slice(0,190),to_loc:$("f2").value.slice(0,190),travel_at:$("dt").value,vehicle:$("veh").value,source:kind}).then(function(){},function(){})}catch(e){}
+  if(!CFG)return;
+  try{
+    api("bookings",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({service:cur,mode:T[cur].p[mode],from_loc:$("f1").value.slice(0,190),to_loc:$("f2").value.slice(0,190),travel_at:$("dt").value,vehicle:$("veh").value,source:kind})
+    }).catch(function(){});
+  }catch(e){}
 }
 function loadImages(){
-  if(!sb)return;
-  sb.from("site_images").select("*").order("sort",{ascending:true}).order("created_at",{ascending:false}).then(function(r){
-    var d=r.data||[],by={};
-    d.forEach(function(x){var k=x.category+"|"+x.title;if(!by[k])by[k]=x});
+  if(!CFG){console.warn("config.js mein Supabase URL/key set nahi hai");return}
+  api("site_images?select=*&order=sort.asc,created_at.desc")
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(function(d){
+    var by={};
+    d.forEach(function(x){var k=key(x.category,x.title);if(!by[k])by[k]=x});
     document.querySelectorAll(".svc .img").forEach(function(el){
-      var x=by["service|"+el.dataset.name];
+      var x=by[key("service",el.dataset.name)];
       if(x){el.style.background="center/cover no-repeat url('"+encodeURI(x.url)+"')";var c=el.querySelector("svg.car");if(c)c.style.display="none"}
     });
     document.querySelectorAll(".fl div").forEach(function(el){
-      var x=by["fleet|"+el.dataset.name];
-      if(x){var i=new Image();i.src=x.url;i.alt=el.dataset.name;i.className="fi";i.loading="lazy";el.insertBefore(i,el.firstChild)}
+      var x=by[key("fleet",el.dataset.name)];
+      if(x&&!el.querySelector(".fi")){var i=new Image();i.src=x.url;i.alt=el.dataset.name;i.className="fi";i.loading="lazy";el.insertBefore(i,el.firstChild)}
     });
     var g=d.filter(function(x){return x.category=="gallery"});
     if(g.length)$("gal").innerHTML=g.map(function(x){var u=encodeURI(x.url),t=(x.title||"Gallery photo").replace(/[<>"&]/g,"");return '<a href="'+u+'" target="_blank" rel="noopener"><img loading="lazy" src="'+u+'" alt="'+t+'"></a>'}).join("");
-  });
+  })
+  .catch(function(e){console.error("Photos load nahi hui:",e)});
 }
 loadImages();
 render();
