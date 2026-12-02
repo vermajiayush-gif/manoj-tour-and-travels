@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manoj Tour &amp; Travels Varanasi – Taxi &amp; Travel Services</title>
+<meta name="description" content="Taxi and travel services in Varanasi: airport, railway, local and outstation cabs, Tempo Traveller and Force Urbania on rent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#1d4ed8;--gd:#0f2a6b;--gold:#e0a526;--gdk:#8f6200;--bg:#fff;--soft:#f1f5fd;--tint:#d9e5fb;--tx:#0f1b33;--mu:#5a6a88;--bd:#dce4f2;--wa:#25d366;--r:18px;--sb:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--soft:#121d36;--tint:#1b2c52;--tx:#eaf0fb;--mu:#9aabcb;--bd:#233355;--g:#3b6df0;--gdk:#e2b650}}
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(84px + var(--sb));line-height:1.5}
 h1,h2,h3,.logo b{font-family:Poppins,sans-serif}
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:8px}
-.logo b{font-size:27px;color:var(--gd);line-height:1;display:block}
-.logo small{display:block;font-size:8px;letter-spacing:.06em;color:var(--gold);font-weight:700}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo b{color:#eaf3ed}}
 .hb{display:flex;gap:10px}
 .ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--bd);background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--tx)}
 .ib.m{background:var(--tint);border-color:var(--tint)}
@@ -32,7 +31,6 @@ nav .sub{border-left:3px solid var(--gold);margin:0 0 8px 4px;padding-left:18px}
 nav .sub a{font-size:15px;font-weight:400;color:var(--mu);padding:8px 0}
 nav summary{list-style:none}
 .hero{position:relative;padding:34px 18px 40px;background:radial-gradient(circle at 80% 0,var(--tint),transparent 60%),var(--bg);overflow:hidden}
-.hero svg.map{position:absolute;right:-60px;top:10px;width:320px;opacity:.12;pointer-events:none}
 h1{font-size:clamp(30px,8.4vw,44px);line-height:1.08;letter-spacing:-.02em;position:relative}
 h1 span{color:var(--gold)}
 .hero p.lead{margin:12px 0 22px;color:var(--mu);position:relative}
@@ -51,6 +49,7 @@ h1 span{color:var(--gold)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px 8px;font:700 14px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer;background:var(--g);color:#fff;text-transform:uppercase}
 .btn.wa{background:var(--wa);color:#073b1a}
 .btn.out{background:var(--bg);color:var(--tx);border:1px solid var(--bd);text-transform:none;font-size:15px}
+.btn.full{grid-column:1/-1}
 .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 section{padding:46px 18px}
@@ -61,27 +60,40 @@ h2 em{font-style:normal;color:var(--gold)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .feat{background:var(--soft);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
 .feat .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:16px}
-.feat .ic svg,.svc .tag svg{width:22px;height:22px;stroke:var(--gd);fill:none;stroke-width:2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .feat .ic svg,:root:not([data-theme="light"]) .svc .tag svg{stroke:#eaf3ed}}
+.feat .ic svg,.svc .tag svg{width:22px;height:22px;stroke:var(--tx);fill:none;stroke-width:2}
 .feat small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gdk)}
 .feat h3{font-size:17px;margin:4px 0 6px}
 .feat p{font-size:14px;color:var(--mu)}
 .svcs{display:grid;gap:18px;margin-top:24px}
 .svc{border:1px solid var(--bd);border-radius:22px;overflow:hidden;background:var(--bg);box-shadow:0 6px 22px rgba(29,78,216,.08)}
-.svc .img{height:170px;position:relative;display:grid;place-items:center;color:#fff;font:700 15px Poppins;background:linear-gradient(135deg,var(--g),var(--gd))}
+.svc .img{height:200px;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--gd))}
 .svc .img svg.car{width:200px;opacity:.95}
-.svc .tag{position:absolute;left:14px;bottom:-22px;width:50px;height:50px;border-radius:15px;background:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.svc .tag{position:absolute;left:14px;bottom:-22px;width:50px;height:50px;border-radius:15px;background:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2}
 .svc .b{padding:34px 18px 18px}
-.svc h3{font-size:21px}
-.svc p{color:var(--mu);margin:4px 0 14px;font-size:15px}
+.svc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.svc h3{font-size:21px;line-height:1.2}
+.pr{flex:none;background:var(--tint);color:var(--tx);font:700 13px Poppins,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.svc p{color:var(--mu);margin:6px 0 14px;font-size:15px}
+.ft{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.ft li{position:relative;padding-left:22px;font-size:14.5px}
+.ft li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:700}
 .svc .btns{border:0;padding:0;margin:0}
+.strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--tint)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}
+.cnt{position:absolute;right:12px;top:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font:600 12px 'Nunito Sans',sans-serif;padding:4px 10px;border-radius:99px}
 .fleet{background:var(--soft)}
-.fl{display:grid;gap:12px;margin-top:22px}
-.fl div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px}
-.fl b{font:600 17px Poppins}
-.fl span{color:var(--mu);font-size:14px}
-.routes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.routes a{border:1px solid var(--bd);background:var(--soft);padding:10px 16px;border-radius:99px;font-weight:600;font-size:15px}
+.note{font-size:13px;color:var(--mu);margin-top:18px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.gal p{grid-column:1/-1}
+.gal a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.rts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.rt{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.rt b{font:600 15px Poppins,sans-serif;line-height:1.25}
+.rt span{font-size:13px;color:var(--mu)}
+.rt em{font-style:normal;font-weight:700;color:var(--gdk);margin-top:6px;font-size:14px}
+.rt small{font-size:12px;color:var(--mu);margin-top:4px}
 details.q{border-bottom:1px solid var(--bd);padding:14px 0}
 details.q summary{font:600 16px Poppins;cursor:pointer}
 details.q p{color:var(--mu);margin-top:8px;font-size:15px}
@@ -90,18 +102,11 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px calc(12px + var(--sb))}
 .sticky .btn{padding:16px 8px}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.gal p{grid-column:1/-1}.gal a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.fl div b{flex:1}.fl div .fi{width:84px;height:56px;object-fit:cover;border-radius:12px;margin-right:14px}
-.svc .img{height:200px}.svc .tag{z-index:2}
-.strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--tint)}
-.strip::-webkit-scrollbar{display:none}
-.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}
-.cnt{position:absolute;right:12px;top:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font:600 12px 'Nunito Sans',sans-serif;padding:4px 10px;border-radius:99px}
 </style>
 </head>
 <body>
 <header>
-  <a href="#home" class="logo" aria-label="Manoj Tour &amp; Travels Varanasi">
+  <a href="#home" class="logo" aria-label="Manoj Travels Varanasi">
     <svg width="112" height="70" viewBox="0 0 200 124" role="img" aria-label="Manoj Travels" style="color:var(--tx)">
       <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#0b3bb5"/><stop offset="1" stop-color="#3b8bff"/></linearGradient></defs>
       <path d="M12 100V44h20l22 34 22-34h20v56H78V72L60 98H48L30 72v28z" fill="currentColor"/>
@@ -116,7 +121,7 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
     </svg>
   </a>
   <div class="hb">
-    <a class="ib" href="tel:+919795354286" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+    <a class="ib" id="hcall" href="tel:+919795354286" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
     <button class="ib m" id="open" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
@@ -124,24 +129,22 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 <nav id="nav">
   <div class="top"><b class="logo"><b style="font-size:24px;color:var(--gd)">Menu</b></b><button class="ib m" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <a class="on" href="#home">Home</a>
-  <details open><summary>All Services (11)</summary><div class="sub">
-    <a href="#services">Airport Transfers</a><a href="#services">Local Taxi Service</a><a href="#services">Outstation Taxi</a><a href="#services">Corporate Travel</a><a href="#services">Group Transportation</a><a href="#services">Wedding &amp; Event Transport</a><a href="#services">Tour Packages</a><a href="#services">Hotel Booking</a><a href="#services">Railway Station Pickup &amp; Drop</a><a href="#services">Family Tours</a><a href="#services">Ganga Aarti &amp; Ghat Tours</a></div></details>
-  <a href="#services">B2B Travel Partners</a><a href="#routes">Kashi–Ayodhya–Prayagraj Trips</a><a href="#routes">Routes</a><a href="#fleet">Our Fleet</a><a href="#services">Tour Packages</a><a href="#services">Sarnath &amp; Ghat Tours</a><a href="#gallery">Gallery</a><a href="#home">Blog</a><a href="#about">About Us</a><a href="#faq">FAQs &amp; Policies</a><a href="#contact">Contact</a>
+  <details open><summary id="navsum">All Services</summary><div class="sub" id="navsvc"></div></details>
+  <a href="#fleet">Our Fleet</a><a href="#routes">Routes &amp; Fares</a><a href="#gallery">Gallery</a><a href="#about">About Us</a><a href="#faq">FAQs &amp; Policies</a><a href="#contact">Contact</a>
 </nav>
 
 <main id="home">
 <div class="hero">
-  <svg class="map" viewBox="0 0 200 200"><path d="M100 10l30 20 10 40-20 30 25 40-30 40-40-20-20-50 20-30-10-40z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-  <h1><span>Trusted Taxi &amp; Travel Services</span> in Varanasi, Kashi &amp; Across India</h1>
-  <p class="lead">Airport, railway, local and outstation cabs with experienced drivers.</p>
+  <h1 id="h1"><span>Trusted Taxi &amp; Travel Services</span> in Varanasi, Kashi &amp; Across India</h1>
+  <p class="lead" id="hsub">Airport, railway, local and outstation cabs with experienced drivers.</p>
   <div class="card">
     <div class="tabs" id="tabs"><button class="on" data-t="airport">Airport</button><button data-t="local">Local</button><button data-t="outstation">Outstation</button><button data-t="group">Group</button></div>
-    <div class="pills" id="pills"><button class="pill on">Pickup from airport</button><button class="pill">Drop to airport</button></div>
+    <div class="pills" id="pills"></div>
     <label class="fld"><span id="l1">Airport</span><input id="f1" placeholder="e.g. Varanasi LBS Airport (VNS)"></label>
     <label class="fld"><span id="l2">Drop address</span><input id="f2" placeholder="e.g. Dashashwamedh Ghat, Varanasi"></label>
     <div class="two">
       <label class="fld"><span>Date &amp; time</span><input id="dt" type="datetime-local"></label>
-      <label class="fld"><span>Vehicle</span><select id="veh"><option>Sedan (4 seats)</option><option>SUV – Ertiga (6 seats)</option><option>Innova Crysta (7 seats)</option><option>Tempo Traveller (12 seats)</option></select></label>
+      <label class="fld"><span>Vehicle</span><select id="veh"></select></label>
     </div>
     <div class="btns"><button class="btn" id="quote">Get a quote →</button><button class="btn wa" id="wab">WhatsApp booking</button></div>
   </div>
@@ -150,7 +153,7 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 <section>
   <div class="grid">
     <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><small>INTERCITY</small><h3>Intercity &amp; Interstate Trips</h3><p>One-way and round-trip cabs between cities, with permits and state taxes listed in your quote.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><small>WITH DRIVER</small><h3>Cab with Driver</h3><p>Every booking is a private, chauffeur-driven cab: sedan, SUV, Innova Crysta or Tempo Traveller.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><small>WITH DRIVER</small><h3>Cab with Driver</h3><p>Every booking is a private, chauffeur-driven cab: sedan, SUV, Innova Crysta, Tempo Traveller or Urbania.</p></div>
     <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 14v-3M12 14V8M16 14v-2M8 21h8"/></svg></div><small>PRICING</small><h3>Itemised Quotes</h3><p>Quotes list fare, tolls, state tax and driver allowance before you confirm.</p></div>
     <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><small>BOOKING</small><h3>Book by Call or WhatsApp</h3><p>Send an enquiry online, call us, or message on WhatsApp with your trip details.</p></div>
   </div>
@@ -166,12 +169,8 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 <section class="fleet" id="fleet">
   <div class="eyebrow">OUR FLEET</div>
   <h2>Clean cars, <em>verified drivers</em></h2>
-  <div class="fl">
-    <div data-name="Sedan"><b>Sedan</b><span>4 seats · Dzire, Etios</span></div>
-    <div data-name="SUV"><b>SUV</b><span>6 seats · Ertiga</span></div>
-    <div data-name="Innova Crysta"><b>Innova Crysta</b><span>7 seats · Premium</span></div>
-    <div data-name="Tempo Traveller"><b>Tempo Traveller</b><span>12–17 seats · Groups</span></div>
-  </div>
+  <div class="svcs" id="fl"></div>
+  <p class="note" id="rnote"></p>
 </section>
 
 <section id="gallery">
@@ -183,111 +182,143 @@ footer p,footer a{display:block;font-size:15px;margin:6px 0;opacity:.9}
 <section id="routes">
   <div class="eyebrow">POPULAR ROUTES</div>
   <h2>From Varanasi <em>to everywhere</em></h2>
-  <div class="routes"><a href="#home">Varanasi → Ayodhya</a><a href="#home">Varanasi → Prayagraj</a><a href="#home">Varanasi → Bodh Gaya</a><a href="#home">Varanasi → Lucknow</a><a href="#home">Varanasi → Sarnath</a><a href="#home">Varanasi → Vindhyachal</a><a href="#home">Varanasi → Gorakhpur</a><a href="#home">Varanasi → Patna</a></div>
+  <div class="rts" id="rl"></div>
 </section>
 
-<section id="about">
+<section id="about" class="fleet">
   <div class="eyebrow">ABOUT US</div>
   <h2>Serving travellers <em>since 1990</em></h2>
-  <p class="sec-p">Manoj Tour &amp; Travels is a family-run taxi service in Varanasi. We handle airport and railway transfers, ghat and temple tours, weddings and outstation trips with the same driver standards for over three decades.</p>
+  <p class="sec-p" id="aboutp"></p>
 </section>
 
-<section id="faq" class="fleet">
+<section id="faq">
   <div class="eyebrow">FAQS &amp; POLICIES</div>
   <h2>Quick answers</h2>
-  <details class="q"><summary>Are tolls and taxes included?</summary><p>Your quote lists fare, tolls, state tax and driver allowance separately, so you know the total before you confirm.</p></details>
-  <details class="q"><summary>Can I book a one-way cab?</summary><p>Yes. We offer one-way and round-trip cabs between cities.</p></details>
-  <details class="q"><summary>How do I book?</summary><p>Fill the form above, call us, or send your trip details on WhatsApp.</p></details>
-  <details class="q"><summary>What is the cancellation policy?</summary><p>Free cancellation up to 24 hours before pickup. Later cancellations may carry a small fee.</p></details>
+  <div id="faqs"></div>
 </section>
 </main>
 
 <footer id="contact">
   <h3>Manoj Tour &amp; Travels, Varanasi</h3>
   <p>Taxi service since 1990</p>
-  <a href="tel:+919795354286">+91 97953 54286</a>
-  <a href="mailto:manojtourandtraveslsvaranasi@gmail.com">manojtourandtraveslsvaranasi@gmail.com</a>
-  <p>Varanasi, Uttar Pradesh, India</p>
+  <a id="fphone" href="tel:+919795354286">+91 97953 54286</a>
+  <a id="femail" href="mailto:">email</a>
+  <p id="faddr"></p>
   <p style="opacity:.6;font-size:13px;margin-top:20px">© 2026 Manoj Tour &amp; Travels. All rights reserved.</p>
 </footer>
 
 <div class="sticky">
-  <a class="btn" href="tel:+919795354286"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
-  <a class="btn wa" id="wa2" href="#"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 1 1 8 19.4z"/></svg>WhatsApp</a>
+  <a class="btn" id="scall" href="tel:+919795354286"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+  <a class="btn wa" id="wa2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 1 1 8 19.4z"/></svg>WhatsApp</a>
 </div>
 
 <script src="config.js"></script>
 <script>
-var PHONE="919795354286",$=function(i){return document.getElementById(i)};
-var wa=function(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)};
-$("wa2").href=wa("Hello Manoj Tour & Travels, I want to book a cab in Varanasi.");
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lines(t){return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+var CFG=!!(window.SB_URL&&window.SB_KEY&&SB_URL.indexOf("YOUR")<0);
+var DEF={"items": [{"kind": "service", "sort": 1, "name": "Airport Transfers", "tagline": "Pickup and drop at Varanasi LBS Airport, on time for every flight", "price": "From ₹700", "details": "Meet and greet at arrivals\nSedan, Rumion/Ertiga, Innova Crysta or Tempo Traveller\nFixed fare confirmed before pickup\nToll and parking as per actuals", "images": ["images/rumion-garland.jpg", "images/rumion-front.jpg"], "active": true}, {"kind": "service", "sort": 2, "name": "Local Taxi Service", "tagline": "Ghats, temples and city sightseeing by the hour", "price": "From ₹1,800 / 8 hrs", "details": "4 hrs / 40 km and 8 hrs / 80 km packages\nKashi Vishwanath, Sankat Mochan, Sarnath and the ghats\nExtra km and hours billed as per package\nAC cab with experienced local driver", "images": ["images/rumion-front.jpg", "images/rumion-showroom.jpg"], "active": true}, {"kind": "service", "sort": 3, "name": "Outstation Taxi", "tagline": "One-way and round-trip intercity cabs across India", "price": "From ₹11/km", "details": "Minimum 250 km per day on round trips\nToll, parking, state tax and driver allowance extra\nPermits and state taxes listed in your quote\nSedan, SUV, Innova Crysta, Tempo Traveller and Urbania", "images": ["images/rumion-showroom.jpg", "images/rumion-garland.jpg"], "active": true}, {"kind": "service", "sort": 4, "name": "Corporate Travel", "tagline": "Employee transport, executive cabs and event logistics for businesses", "price": "Custom plans", "details": "Monthly and per-trip billing\nAirport and railway pickups for guests\nExecutive Innova Crysta and Force Urbania\nInvoice for every trip", "images": ["images/urbania-2.jpg", "images/rumion-garland.jpg"], "active": true}, {"kind": "service", "sort": 5, "name": "Group Transportation", "tagline": "Tempo Traveller and Force Urbania for family, pilgrim and wedding groups", "price": "From ₹24/km", "details": "12 to 17 seat Tempo Traveller\n10 to 17 seat Force Urbania with luxury captain seats\nAC, pushback seats and music system\nIdeal for pilgrim parties, baraat and corporate outings", "images": ["images/tempo-traveller-day.jpg", "images/urbania-1.jpg", "images/tempo-traveller-interior.jpg", "images/tempo-traveller-night.jpg"], "active": true}, {"kind": "service", "sort": 6, "name": "Wedding & Event Transport", "tagline": "Decorated cars, baraat and guest transfers", "price": "On request", "details": "Flower decoration on request\nMultiple vehicles for guest pickups\nTempo Traveller and Urbania for baraat\nAdvance booking recommended", "images": ["images/rumion-garland.jpg", "images/urbania-1.jpg", "images/rumion-showroom.jpg"], "active": true}, {"kind": "service", "sort": 7, "name": "Tour Packages", "tagline": "Kashi Darshan, Ayodhya, Prayagraj and Bodh Gaya circuits", "price": "Custom quote", "details": "Kashi Darshan and Sarnath day tour\nVaranasi, Ayodhya and Prayagraj circuit\nVaranasi, Bodh Gaya and Gaya\nHotel and dharamshala help on request", "images": ["images/urbania-2.jpg", "images/tempo-traveller-day.jpg", "images/rumion-front.jpg"], "active": true}, {"kind": "service", "sort": 8, "name": "Hotel Booking", "tagline": "Hotels and dharamshala stays near the ghats and Kashi Vishwanath", "price": "On request", "details": "Budget to premium stays\nNear ghats, temples and the station\nCombine with a cab package", "images": [], "active": true}, {"kind": "service", "sort": 9, "name": "Railway Station Pickup & Drop", "tagline": "Varanasi Junction, Banaras and Kashi station transfers", "price": "From ₹400", "details": "Pickup and drop at all major Varanasi stations\nAC cabs for 4 to 17 passengers\nFixed fare shared before booking", "images": ["images/rumion-front.jpg"], "active": true}, {"kind": "service", "sort": 10, "name": "Family Tours", "tagline": "Multi-day private chauffeur trips for families", "price": "From ₹2,400 / day", "details": "Spacious 7-seater for the whole family\nFlexible itinerary, stops on request\nDay-wise plan shared before the trip", "images": ["images/rumion-showroom.jpg", "images/urbania-1.jpg"], "active": true}, {"kind": "service", "sort": 11, "name": "Ganga Aarti & Ghat Tours", "tagline": "Evening Ganga Aarti, boat ride and old-city tour", "price": "From ₹1,200", "details": "Pickup timed for the aarti at Dashashwamedh Ghat\nCab for the ghats and old-city lanes\nBoat ride can be arranged on request", "images": ["images/tempo-traveller-night.jpg", "images/rumion-showroom.jpg"], "active": true}, {"kind": "fleet", "sort": 1, "name": "Sedan", "tagline": "4 seats · AC · Swift Dzire, Toyota Etios", "price": "₹11/km", "details": "Airport transfer from ₹700\nLocal 8 hrs / 80 km from ₹1,800\nOutstation minimum 250 km per day\nToll, parking, state tax and driver allowance extra", "images": [], "active": true}, {"kind": "fleet", "sort": 2, "name": "Rumion / Ertiga", "tagline": "7 seats · AC · Family MUV", "price": "₹14/km", "details": "Airport transfer from ₹1,000\nLocal 8 hrs / 80 km from ₹2,400\nBest for families of up to 6 with luggage\nToll, parking, state tax and driver allowance extra", "images": ["images/rumion-front.jpg", "images/rumion-garland.jpg", "images/rumion-showroom.jpg"], "active": true}, {"kind": "fleet", "sort": 3, "name": "Innova Crysta", "tagline": "7 seats · Captain seats · Premium", "price": "₹18/km", "details": "Airport transfer from ₹1,400\nLocal 8 hrs / 80 km from ₹3,200\nPreferred for outstation, VIP and corporate trips\nToll, parking, state tax and driver allowance extra", "images": [], "active": true}, {"kind": "fleet", "sort": 4, "name": "Tempo Traveller", "tagline": "12 to 17 seats · AC · Pushback seats", "price": "₹24/km", "details": "Local half day from ₹2,300, full day from ₹5,500\nLarge luggage space\nBest value per head for groups\nToll, parking, state tax and driver allowance extra", "images": ["images/tempo-traveller-day.jpg", "images/tempo-traveller-night.jpg", "images/tempo-traveller-interior.jpg"], "active": true}, {"kind": "fleet", "sort": 5, "name": "Force Urbania", "tagline": "10 to 17 seats · Luxury captain seats", "price": "₹28/km", "details": "Local 8 hrs / 80 km from ₹7,800\nHigh-roof flat-floor cabin with rear AC\nFor executive, wedding and large family groups\nToll, parking, state tax and driver allowance extra", "images": ["images/urbania-1.jpg", "images/urbania-2.jpg"], "active": true}, {"kind": "route", "sort": 1, "name": "Varanasi → Ayodhya", "tagline": "≈210 km · 4–5 hrs", "price": "Sedan from ₹3,500", "details": "Rumion/Ertiga from ₹4,500\nInnova Crysta from ₹5,500\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 2, "name": "Varanasi → Prayagraj", "tagline": "≈125 km · 3 hrs", "price": "Sedan from ₹2,500", "details": "Rumion/Ertiga from ₹3,100\nInnova Crysta from ₹3,700\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 3, "name": "Varanasi → Bodh Gaya", "tagline": "≈250 km · 5 hrs", "price": "Sedan from ₹4,000", "details": "Rumion/Ertiga from ₹5,000\nInnova Crysta from ₹6,000\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 4, "name": "Varanasi → Lucknow", "tagline": "≈300 km · 6 hrs", "price": "Sedan from ₹3,900", "details": "Rumion/Ertiga from ₹5,000\nInnova Crysta from ₹6,000\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 5, "name": "Varanasi → Sarnath", "tagline": "≈13 km · 30 min", "price": "Sedan from ₹600", "details": "Rumion/Ertiga from ₹800\nInnova Crysta from ₹1,000\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 6, "name": "Varanasi → Vindhyachal", "tagline": "≈70 km · 2 hrs", "price": "Sedan from ₹1,800", "details": "Rumion/Ertiga from ₹2,300\nInnova Crysta from ₹2,800\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 7, "name": "Varanasi → Gorakhpur", "tagline": "≈230 km · 5 hrs", "price": "Sedan from ₹3,600", "details": "Rumion/Ertiga from ₹4,600\nInnova Crysta from ₹5,600\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "route", "sort": 8, "name": "Varanasi → Patna", "tagline": "≈250 km · 5 hrs", "price": "Sedan from ₹4,000", "details": "Rumion/Ertiga from ₹5,000\nInnova Crysta from ₹6,000\nTempo Traveller and Urbania on request", "images": [], "active": true}, {"kind": "faq", "sort": 1, "name": "Are tolls and taxes included?", "tagline": "Your quote lists fare, tolls, state tax and driver allowance separately, so you know the total before you confirm.", "price": "", "details": "", "images": [], "active": true}, {"kind": "faq", "sort": 2, "name": "Can I book a one-way cab?", "tagline": "Yes. We offer one-way and round-trip cabs between cities.", "price": "", "details": "", "images": [], "active": true}, {"kind": "faq", "sort": 3, "name": "How do I book?", "tagline": "Fill the form above, call us, or send your trip details on WhatsApp.", "price": "", "details": "", "images": [], "active": true}, {"kind": "faq", "sort": 4, "name": "What are your rates per km?", "tagline": "Outstation rates start at ₹11/km for a sedan, ₹14/km for Rumion/Ertiga, ₹18/km for Innova Crysta, ₹24/km for Tempo Traveller and ₹28/km for Force Urbania. Exact fare depends on route and season.", "price": "", "details": "", "images": [], "active": true}, {"kind": "faq", "sort": 5, "name": "What is the cancellation policy?", "tagline": "Free cancellation up to 24 hours before pickup. Later cancellations may carry a small fee.", "price": "", "details": "", "images": [], "active": true}], "settings": {"phone": "9795354286", "whatsapp": "", "email": "manojtourandtraveslsvaranasi@gmail.com", "address": "Varanasi, Uttar Pradesh, India", "hero_title": "Trusted Taxi & Travel Services in Varanasi, Kashi & Across India", "hero_sub": "Airport, railway, local and outstation cabs with experienced drivers.", "about": "Manoj Tour & Travels is a family-run taxi service in Varanasi. We handle airport and railway transfers, ghat and temple tours, weddings and outstation trips with the same driver standards for over three decades.", "rate_note": "Fares are indicative market rates and can change with fuel price and season. Toll, parking, state tax and driver allowance are extra. Call or WhatsApp for an exact quote."}};
+var IT=DEF.items,ST=Object.assign({},DEF.settings),PHONE="919795354286";
+function wa(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({apikey:SB_KEY},opt.headers||{});return fetch(SB_URL+"/rest/v1/"+path,opt)}
+function of(k){return IT.filter(function(x){return x.kind==k&&x.active!==false}).sort(function(a,b){return (a.sort||0)-(b.sort||0)})}
+
+var CAR='<svg class="car" viewBox="0 0 200 80"><path d="M14 56c0-10 6-14 16-16l22-20c4-4 10-6 18-6h40c8 0 14 3 20 9l16 14c12 1 18 6 18 19v4H14z" fill="#fff"/><path d="M62 24h36v16H52zM104 24h22l14 16h-36z" fill="#1d4ed8" opacity=".35"/><circle cx="52" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/><circle cx="148" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/></svg>';
+var TAG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function strip(it){
+  var im=(it.images||[]).filter(Boolean);
+  if(!im.length)return CAR;
+  return '<div class="strip">'+im.map(function(u,i){return '<img src="'+esc(u)+'" alt="'+esc(it.name)+'"'+(i?' loading="lazy"':'')+'>'}).join("")+'</div>'+(im.length>1?'<span class="cnt">1/'+im.length+'</span>':'');
+}
+function card(it){
+  var L=lines(it.details);
+  return '<article class="svc"><div class="img">'+strip(it)+'<div class="tag">'+TAG+'</div></div><div class="b">'
+   +'<div class="hd"><h3>'+esc(it.name)+'</h3>'+(it.price?'<span class="pr">'+esc(it.price)+'</span>':'')+'</div>'
+   +(it.tagline?'<p>'+esc(it.tagline)+'</p>':'')
+   +(L.length?'<ul class="ft" hidden>'+L.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')
+   +'<div class="btns">'+(L.length?'<button class="btn tg" type="button">Details ↓</button>':'')
+   +'<a class="btn out'+(L.length?'':' full')+'" target="_blank" rel="noopener" href="'+esc(wa("Hello Manoj Tour & Travels, I want to enquire about "+it.name+" in Varanasi."))+'">Enquire</a></div></div></article>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".tg");if(!b)return;
+  var ul=b.closest(".b").querySelector(".ft");ul.hidden=!ul.hidden;b.textContent=ul.hidden?"Details ↓":"Hide ↑";
+});
+document.addEventListener("scroll",function(e){
+  var st=e.target;if(!st||!st.classList||!st.classList.contains("strip"))return;
+  var c=st.parentNode.querySelector(".cnt");if(c)c.textContent=(Math.round(st.scrollLeft/st.clientWidth)+1)+"/"+st.children.length;
+},true);
+
+function digits(s){return String(s||"").replace(/\D/g,"").slice(-10)}
+function applySettings(){
+  var p=digits(ST.phone),w=digits(ST.whatsapp)||p;
+  PHONE="91"+w;
+  var tel="tel:+91"+p,disp="+91 "+p.slice(0,5)+" "+p.slice(5);
+  ["hcall","scall","fphone"].forEach(function(i){$(i).href=tel});
+  $("fphone").textContent=disp;
+  $("femail").href="mailto:"+ST.email;$("femail").textContent=ST.email||"";
+  $("faddr").textContent=ST.address||"";
+  $("aboutp").textContent=ST.about||"";
+  $("hsub").textContent=ST.hero_sub||"";
+  var t=ST.hero_title||"",i=t.indexOf(" in ");
+  $("h1").innerHTML=i>0?'<span>'+esc(t.slice(0,i))+'</span>'+esc(t.slice(i)):esc(t);
+  $("rnote").textContent=ST.rate_note||"";
+  $("wa2").href=wa("Hello Manoj Tour & Travels, I want to book a cab in Varanasi.");
+}
+function renderAll(){
+  applySettings();
+  var S=of("service"),F=of("fleet"),R=of("route"),Q=of("faq");
+  $("svcs").innerHTML=S.map(card).join("");$("services").hidden=!S.length;
+  $("fl").innerHTML=F.map(card).join("");$("fleet").hidden=!F.length;
+  $("navsum").textContent="All Services ("+S.length+")";
+  $("navsvc").innerHTML=S.map(function(s){return '<a href="#services">'+esc(s.name)+'</a>'}).join("");
+  $("rl").innerHTML=R.map(function(r){var L=lines(r.details);
+    return '<a class="rt" target="_blank" rel="noopener" href="'+esc(wa("Hello Manoj Tour & Travels, I need a cab for "+r.name+". Please share the fare."))+'"><b>'+esc(r.name)+'</b><span>'+esc(r.tagline)+'</span><em>'+esc(r.price)+'</em>'+(L.length?'<small>'+esc(L.join(" · "))+'</small>':'')+'</a>'}).join("");
+  $("routes").hidden=!R.length;
+  $("faqs").innerHTML=Q.map(function(q){return '<details class="q"><summary>'+esc(q.name)+'</summary><p>'+esc(q.tagline)+'</p></details>'}).join("");$("faq").hidden=!Q.length;
+  var v=$("veh"),old=v.value;
+  v.innerHTML=(F.length?F.map(function(f){return f.name}):["Sedan","Rumion / Ertiga","Innova Crysta","Tempo Traveller","Force Urbania"]).map(function(n){return '<option>'+esc(n)+'</option>'}).join("");
+  if(old)v.value=old;
+}
 $("open").onclick=function(){$("nav").classList.add("open")};
 $("close").onclick=function(){$("nav").classList.remove("open")};
-document.querySelectorAll("nav a").forEach(function(a){a.onclick=function(){$("nav").classList.remove("open")}});
+$("nav").onclick=function(e){if(e.target.closest("a"))this.classList.remove("open")};
+
 var T={airport:{p:["Pickup from airport","Drop to airport"],l:["Airport","Drop address"],h:["e.g. Varanasi LBS Airport (VNS)","e.g. Dashashwamedh Ghat, Varanasi"]},
 local:{p:["4 hrs / 40 km","8 hrs / 80 km"],l:["Pickup address","City"],h:["e.g. Assi Ghat","Varanasi"]},
 outstation:{p:["One way","Round trip"],l:["From","To"],h:["e.g. Varanasi","e.g. Ayodhya"]},
-group:{p:["Tempo Traveller","Mini bus"],l:["Pickup address","Destination"],h:["e.g. Varanasi Junction","e.g. Prayagraj Sangam"]}};
+group:{p:["Tempo Traveller","Force Urbania"],l:["Pickup address","Destination"],h:["e.g. Varanasi Junction","e.g. Prayagraj Sangam"]}};
 var cur="airport",mode=0;
 function render(){var c=T[cur];$("pills").innerHTML=c.p.map(function(x,i){return '<button class="pill'+(i==mode?' on':'')+'" data-i="'+i+'">'+x+'</button>'}).join("");
 $("l1").textContent=c.l[0];$("l2").textContent=c.l[1];$("f1").placeholder=c.h[0];$("f2").placeholder=c.h[1]}
 $("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.t;mode=0;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});render()};
 $("pills").onclick=function(e){var b=e.target.closest("button");if(!b)return;mode=+b.dataset.i;render()};
 function msg(){var c=T[cur];return "Hello Manoj Tour & Travels, Varanasi.\nService: "+cur+" ("+c.p[mode]+")\n"+c.l[0]+": "+($("f1").value||"-")+"\n"+c.l[1]+": "+($("f2").value||"-")+"\nDate & time: "+($("dt").value||"-")+"\nVehicle: "+$("veh").value+"\nPlease share a quote."}
-$("quote").onclick=function(){save("quote");window.open(wa(msg()),"_blank")};
-$("wab").onclick=function(){save("whatsapp");window.open(wa(msg()),"_blank")};
-var S=[["Airport Transfers","Pickup and drop at Varanasi LBS Airport, on time, every flight"],["Local Taxi Service","Ghats, temples and city sightseeing by the hour"],["Outstation Taxi","One-way and round-trip intercity cabs across India"],["Corporate Travel","Employee transport, executive cabs and event logistics for businesses"],["Group Transportation","Tempo Traveller and mini bus for family and pilgrim groups"],["Wedding &amp; Event Transport","Decorated cars and guest transfers for weddings"],["Tour Packages","Kashi, Ayodhya, Prayagraj and Bodh Gaya circuits"],["Hotel Booking","Stays near the ghats and Kashi Vishwanath"],["Railway Station Pickup &amp; Drop","Varanasi Junction and Kashi station transfers"],["Family Tours","Comfortable multi-day trips with a private chauffeur"],["Ganga Aarti &amp; Ghat Tours","Evening aarti, boat ride and old-city tour"]];
-var car='<svg class="car" viewBox="0 0 200 80"><path d="M14 56c0-10 6-14 16-16l22-20c4-4 10-6 18-6h40c8 0 14 3 20 9l16 14c12 1 18 6 18 19v4H14z" fill="#fff"/><path d="M62 24h36v16H52zM104 24h22l14 16h-36z" fill="#1d4ed8" opacity=".35"/><circle cx="52" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/><circle cx="148" cy="62" r="11" fill="#0d2f1b" stroke="#fff" stroke-width="3"/></svg>';
-$("svcs").innerHTML=S.map(function(s){return '<article class="svc"><div class="img" data-name="'+s[0].replace(/&amp;/g,"&")+'">'+car+'<div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="btns"><a class="btn" href="#home">Explore →</a><a class="btn out" target="_blank" href="'+wa("Hello, I want to enquire about "+s[0].replace(/&amp;/g,"&")+" in Varanasi.")+'">Enquire</a></div></div></article>'}).join("");
-var CFG=!!(window.SB_URL&&window.SB_KEY&&SB_URL.indexOf("YOUR")<0);
-function api(path,opt){
-  opt=opt||{};
-  opt.headers=Object.assign({apikey:SB_KEY},opt.headers||{});
-  return fetch(SB_URL+"/rest/v1/"+path,opt);
-}
-function key(c,t){return c+"|"+String(t||"").trim().toLowerCase()}
 function save(kind){
   if(!CFG)return;
-  try{
-    api("bookings",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-      body:JSON.stringify({service:cur,mode:T[cur].p[mode],from_loc:$("f1").value.slice(0,190),to_loc:$("f2").value.slice(0,190),travel_at:$("dt").value,vehicle:$("veh").value,source:kind})
-    }).catch(function(){});
-  }catch(e){}
+  try{api("bookings",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify({service:cur,mode:T[cur].p[mode],from_loc:$("f1").value.slice(0,190),to_loc:$("f2").value.slice(0,190),travel_at:$("dt").value,vehicle:$("veh").value,source:kind})}).catch(function(){})}catch(e){}
 }
-function loadImages(){
-  if(!CFG){console.warn("config.js mein Supabase URL/key set nahi hai");return}
-  api("site_images?select=*&order=sort.asc,created_at.desc")
-  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
-  .then(function(d){
-    var by={};
-    d.forEach(function(x){var k=key(x.category,x.title);if(!by[k])by[k]=x});
-    var FB={"Group Transportation":["Tempo Traveller"],"Wedding & Event Transport":["Innova Crysta","SUV","Sedan"],"Corporate Travel":["Innova Crysta","Sedan","SUV"],"Tour Packages":["Innova Crysta","SUV"],"Family Tours":["Innova Crysta","SUV"]};
-    var DEF=["Sedan","SUV","Innova Crysta"];
-    document.querySelectorAll(".svc .img").forEach(function(el){
-      var n=el.dataset.name;
-      var list=d.filter(function(x){return x.category=="service"&&key("service",x.title)==key("service",n)}).map(function(x){return x.url});
-      if(!list.length)list=(FB[n]||DEF).map(function(f){var x=by[key("fleet",f)];return x&&x.url}).filter(Boolean);
-      if(!list.length)return;
-      var st=document.createElement("div");st.className="strip";
-      list.forEach(function(u){var i=new Image();i.src=u;i.alt=n;i.loading="lazy";st.appendChild(i)});
-      el.insertBefore(st,el.firstChild);
-      var c=el.querySelector("svg.car");if(c)c.style.display="none";
-      if(list.length>1){
-        var b=document.createElement("span");b.className="cnt";b.textContent="1/"+list.length;el.appendChild(b);
-        st.onscroll=function(){b.textContent=(Math.round(st.scrollLeft/st.clientWidth)+1)+"/"+list.length};
-      }
-    });
-    document.querySelectorAll(".fl div").forEach(function(el){
-      var x=by[key("fleet",el.dataset.name)];
-      if(x&&!el.querySelector(".fi")){var i=new Image();i.src=x.url;i.alt=el.dataset.name;i.className="fi";i.loading="lazy";el.insertBefore(i,el.firstChild)}
-    });
-    var g=d.filter(function(x){return x.category=="gallery"});
-    if(g.length)$("gal").innerHTML=g.map(function(x){var u=encodeURI(x.url),t=(x.title||"Gallery photo").replace(/[<>"&]/g,"");return '<a href="'+u+'" target="_blank" rel="noopener"><img loading="lazy" src="'+u+'" alt="'+t+'"></a>'}).join("");
-  })
-  .catch(function(e){console.error("Photos load nahi hui:",e)});
+$("quote").onclick=function(){save("quote");window.open(wa(msg()),"_blank")};
+$("wab").onclick=function(){save("whatsapp");window.open(wa(msg()),"_blank")};
+
+function gallery(g){
+  if(!g||!g.length)return;
+  $("gal").innerHTML=g.map(function(x){var u=encodeURI(x.url);return '<a href="'+u+'" target="_blank" rel="noopener"><img loading="lazy" src="'+u+'" alt="'+esc(x.title||"Gallery photo")+'"></a>'}).join("");
 }
-loadImages();
-render();
+render();renderAll();
+if(CFG){
+  var ok=function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()};
+  Promise.all([
+    api("items?select=*&active=eq.true&order=sort.asc,created_at.asc").then(ok),
+    api("settings?select=*").then(ok),
+    api("site_images?select=*&category=eq.gallery&order=created_at.desc").then(ok)
+  ]).then(function(a){
+    if(a[0].length)IT=a[0];
+    a[1].forEach(function(s){if(s.value!=null&&s.value!=="")ST[s.key]=s.value;else if(s.key=="whatsapp")ST.whatsapp=""});
+    renderAll();gallery(a[2]);
+  }).catch(function(e){console.error("Content load nahi hua, default content dikh raha hai:",e)});
+}
 </script>
 </body>
 </html>
